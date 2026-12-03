@@ -2166,13 +2166,13 @@ const WORLDS={
 function memCardHTML(){const a=gAns('mem');let d=0,n=0,pts=0,mx=0;MEMS.forEach(P=>{const s=pStat(P,a,HQM);d+=s.d;n+=s.n;pIds(P,HQM).forEach(id=>{pts+=gPts(HQM[id],a);mx+=gMax(HQM[id])})});
   const open=MEMS.filter(P=>{const s=pStat(P,a,HQM);return s.d===s.n}).length;
   return `<div class="launch memo"><button class="launch-main" id="memCard" aria-label="Vào Gác xép hồi ức"><span class="lpic">${LM['hoi-uc']()}</span>
-   <span class="ltxt"><span class="lvtag" style="color:#FFC56B">CHẶNG ÔN LẠI · ĐỀ CƯƠNG NĂM NGOÁI</span><h3>Gác xép hồi ức</h3><span class="range">Đề cương học kì I năm học 2025–2026 · 4 phần</span>
+   <span class="ltxt"><span class="lvtag" style="color:#FFC56B">CHẶNG ÔN LẠI · ĐỀ CƯƠNG HKI</span><h3>Gác xép hồi ức</h3><span class="range">Đề cương ôn tập học kì I · 4 phần</span>
    <span class="fact">8 kỷ vật, ${n} câu: lượng giác, dãy số – cấp số, giới hạn, quan hệ song song. Có đáp án và lời giải.</span>
    <span class="lprog"><span class="bar"><i style="width:${n?d/n*100:0}%;--c:#FFC56B"></i></span><small>Đã làm ${d}/${n} câu · Đúng ${pts}/${mx} điểm · Mở lại ${open}/8 kỷ vật</small></span>
    <span class="btn primary lgo">Lên gác xép 🕯️</span></span></button></div>`}
 function memPage(){if(!me){login();return}S0=null;const a=gAns('mem');
   app.innerHTML=`<div class="topbar"><div style="display:flex;gap:12px;align-items:center"><span class="thumb">${LM['hoi-uc']()}</span><h2>Gác xép hồi ức</h2></div><div class="meta"><button class="btn ghost" id="back">Về bản đồ</button></div></div>
-  <p class="hint" style="margin-top:0">Các bài trắc nghiệm, đúng sai, trả lời ngắn trong <b>đề cương ôn tập học kì I năm học 2025–2026</b>. Mỗi kỷ vật là một nhóm câu, làm xong và bấm Kiểm tra hết thì kỷ vật được <b>mở lại</b>. Một số câu có đề chưa chặt đã được lược bỏ.</p>
+  <p class="hint" style="margin-top:0">Các bài trắc nghiệm, đúng sai, trả lời ngắn trong <b>đề cương ôn tập học kì I</b>. Mỗi kỷ vật là một nhóm câu, làm xong và bấm Kiểm tra hết thì kỷ vật được <b>mở lại</b>. Một số câu có đề chưa chặt đã được lược bỏ.</p>
   <div class="orbit">${MEMS.map((P,i)=>{const s=pStat(P,a,HQM),done=s.d===s.n;return `<button class="planet memk ${done?'landed':''}" data-p="${i}" style="--pc:${P.c};--pc2:${P.c2}">
     <span class="pimg">${memSVG(P,104)}${done?'<span class="flag">★</span>':''}</span>
     <span class="ptxt"><span class="lvtag" style="color:${P.c}">KỶ VẬT ${i+1} · ${P.kind.toUpperCase()}</span><b>${P.n}</b><small>${P.sub} · ${s.n} câu</small><em>${P.fact}</em>
